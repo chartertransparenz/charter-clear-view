@@ -3,6 +3,7 @@ import Navigation from "@/components/Navigation";
 import { Meta } from "@/seo/Meta";
 import { postApi, formErrorMessage } from "@/lib/api";
 import Honeypot from "@/components/Honeypot";
+import { COMPANY, PHONE_HREF } from "@/config/contact";
 import { MapPin, Sailboat, DollarSign, Route, CheckCircle, Send, Loader2, Shield, Award, Eye, Users } from "lucide-react";
 
 const BASE_URL = "https://chartertransparenz.de";
@@ -353,8 +354,8 @@ function AnfrageForm() {
               info@chartertransparenz.de
             </a>
             {" · "}
-            <a href="tel:+497543499080" className="underline">
-              +49 7543 499 080
+            <a href={PHONE_HREF} className="underline">
+              {COMPANY.phoneDisplay}
             </a>
           </p>
         </div>

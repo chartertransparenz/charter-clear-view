@@ -1,4 +1,5 @@
 // Same-Origin-Aufrufe der Netlify Functions unter /api/*.
+import { COMPANY } from "@/config/contact";
 
 export interface ApiResult<T = unknown> {
   success: boolean;
@@ -30,12 +31,12 @@ export async function postApi<T = unknown>(path: string, body: unknown): Promise
 export const FORM_ERROR_MESSAGE =
   "Ihre Anfrage konnte gerade nicht automatisch gesendet werden. Ihre Eingaben bleiben erhalten. " +
   "Bitte versuchen Sie es noch einmal oder kontaktieren Sie uns direkt per E-Mail an " +
-  "info@chartertransparenz.de oder telefonisch unter +49 7543 499 080.";
+  `${COMPANY.email} oder telefonisch unter ${COMPANY.phoneDisplay}.`;
 
 export const FORM_RATE_LIMIT_MESSAGE =
   "Sie haben gerade mehrere Anfragen kurz hintereinander gesendet. Bitte warten Sie einige Minuten " +
-  "oder kontaktieren Sie uns direkt per E-Mail an info@chartertransparenz.de oder telefonisch unter " +
-  "+49 7543 499 080.";
+  `oder kontaktieren Sie uns direkt per E-Mail an ${COMPANY.email} oder telefonisch unter ` +
+  `${COMPANY.phoneDisplay}.`;
 
 export function formErrorMessage(status: number): string {
   return status === 429 ? FORM_RATE_LIMIT_MESSAGE : FORM_ERROR_MESSAGE;

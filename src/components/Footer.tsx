@@ -1,5 +1,6 @@
 import { Anchor, MapPin, Phone, Mail, Facebook, Instagram, Send } from "lucide-react";
 import { openConsentSettings } from "@/lib/consent";
+import { COMPANY, COMPANY_CITY_LINE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -50,23 +51,27 @@ const Footer = () => {
             
             {/* Contact Info */}
             <div className="space-y-3 text-sm">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-sunset" />
-                <span className="text-white/80">Goethestraße 24, 88079 Kressbronn</span>
+              <div className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-sunset mt-0.5 shrink-0" />
+                <address className="not-italic text-white/80">
+                  {COMPANY.name}<br />
+                  {COMPANY.street}<br />
+                  {COMPANY_CITY_LINE}
+                </address>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-sunset" />
-                <a href="tel:+497543499080" className="inline-flex items-center min-h-11 text-white/80 hover:text-sunset transition-smooth">+49 7543 499 080</a>
+                <a href={PHONE_HREF} className="inline-flex items-center min-h-11 text-white/80 hover:text-sunset transition-smooth">Tel. {COMPANY.phoneDisplay}</a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-sunset" />
-                <span className="text-white/80">info@chartertransparenz.de</span>
+                <span className="text-white/80">{COMPANY.email}</span>
               </div>
-              
+
               {/* WhatsApp Button */}
               <div className="mt-4">
                 <a
-                  href="https://wa.me/497543499080"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"

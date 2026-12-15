@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Phone, Send } from "lucide-react";
+import { COMPANY, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import { getPostBySlug, getRelatedPosts } from "@/blog/posts/index";
 import { type BlogCategory } from "@/blog/types";
 
@@ -215,14 +216,14 @@ export default function BlogPostPage() {
                   </CharterRequestForm>
                 </Suspense>
                 <a
-                  href="tel:+497543499080"
+                  href={PHONE_HREF}
                   className="inline-flex items-center gap-2 min-h-11 px-4 font-semibold text-ocean-dark hover:text-ocean-blue transition-smooth"
                 >
                   <Phone className="w-4 h-4" />
-                  +49 7543 499 080
+                  {COMPANY.phoneDisplay}
                 </a>
                 <a
-                  href="https://wa.me/497543499080"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 min-h-11 px-4 font-semibold text-ocean-dark hover:text-ocean-blue transition-smooth"

@@ -1,5 +1,6 @@
 import { Meta } from "@/seo/Meta";
 import { META } from "@/seo/meta.config";
+import { COMPANY, COMPANY_CITY_LINE, PHONE_HREF } from "@/config/contact";
 import Navigation from "@/components/Navigation";
 import TopDestinations from "@/components/TopDestinations";
 
@@ -172,9 +173,9 @@ export function Datenschutz() {
                   <div className="bg-gray-50 p-4 rounded-lg">
                     <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
                     <div className="mt-2">
-                      <p>Goethestraße 24</p>
-                      <p>88079 Kressbronn am Bodensee</p>
-                      <p>Telefon: +49 7543 499 080</p>
+                      <p>{COMPANY.street}</p>
+                      <p>{COMPANY_CITY_LINE}</p>
+                      <p>Telefon: <a href={PHONE_HREF} className="hover:underline">{COMPANY.phoneDisplay}</a></p>
                       <p>E-Mail: info@chartertransparenz.de</p>
                     </div>
                   </div>

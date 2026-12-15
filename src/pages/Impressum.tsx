@@ -2,6 +2,7 @@ import Navigation from '@/components/Navigation';
 import TopDestinations from '@/components/TopDestinations';
 import { META } from "@/seo/meta.config";
 import { Meta } from "@/seo/Meta";
+import { COMPANY, COMPANY_CITY_LINE, PHONE_HREF } from "@/config/contact";
 
 
 export default function Impressum() {
@@ -38,11 +39,11 @@ export default function Impressum() {
                 <p className="mb-4">Charter Transparenz, Axel Düllberg</p>
                 
                 <p className="mb-2"><strong>Anschrift:</strong></p>
-                <p className="mb-1">Goethestraße 24</p>
-                <p className="mb-4">88079 Kressbronn</p>
-                
+                <p className="mb-1">{COMPANY.street}</p>
+                <p className="mb-4">{COMPANY_CITY_LINE}</p>
+
                 <p className="mb-2"><strong>Kontakt:</strong></p>
-                <p className="mb-1">Telefon: + 49 7543 499080</p>
+                <p className="mb-1">Telefon: <a href={PHONE_HREF} className="hover:underline">{COMPANY.phoneDisplay}</a></p>
                 <p className="mb-4">E-Mail: info@chartertransparenz.de</p>
                 
                 <p className="mb-2"><strong>Vertreten durch:</strong></p>

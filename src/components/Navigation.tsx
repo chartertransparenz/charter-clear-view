@@ -1,8 +1,9 @@
 
 import { useState, useEffect, Suspense, lazy } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { COMPANY, PHONE_HREF } from "@/config/contact";
 const CharterRequestForm = lazy(() => import("./CharterRequestForm"));
 import ReviereDropdown from "./ReviereDropdown";
 
@@ -81,36 +82,62 @@ const Navigation = () => {
                 {item.label}
               </button>
             ))}
-            <Suspense fallback={<Button variant="default" size="sm" className="bg-ocean-dark text-white" disabled>Lädt…</Button>}>
-              <CharterRequestForm>
-                <Button
-                  variant="default"
-                  size="sm"
-                  className="bg-ocean-dark hover:bg-ocean-blue text-white border-0 shadow-sm transition-smooth font-sans text-xs font-600 tracking-widest uppercase"
-                >
-                  Jetzt Anfrage stellen
-                </Button>
-              </CharterRequestForm>
-            </Suspense>
+            <div className="flex flex-col items-center gap-0.5">
+              <Suspense fallback={<Button variant="default" size="sm" className="bg-ocean-dark text-white" disabled>Lädt…</Button>}>
+                <CharterRequestForm>
+                  <Button
+                    variant="default"
+                    size="sm"
+                    className="bg-ocean-dark hover:bg-ocean-blue text-white border-0 shadow-sm transition-smooth font-sans text-xs font-600 tracking-widest uppercase"
+                  >
+                    Jetzt Anfrage stellen
+                  </Button>
+                </CharterRequestForm>
+              </Suspense>
+              <a
+                href={PHONE_HREF}
+                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-ocean-dark hover:text-sunset transition-smooth"
+              >
+                <Phone className="w-3 h-3" aria-hidden="true" />
+                {COMPANY.phoneDisplay}
+              </a>
+            </div>
           </div>
 
-          {/* Mobile menu button */}
-          <button
-            className="md:hidden p-2 text-gray-900"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </button>
+          {/* Mobile: Telefon + Menü */}
+          <div className="md:hidden flex items-center gap-1">
+            <a
+              href={PHONE_HREF}
+              aria-label={`Anrufen: ${COMPANY.phoneDisplay}`}
+              className="inline-flex items-center justify-center w-11 h-11 text-ocean-dark hover:text-sunset transition-smooth"
+            >
+              <Phone className="w-5 h-5" aria-hidden="true" />
+            </a>
+            <button
+              className="p-2 text-gray-900"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Menü schließen" : "Menü öffnen"}
+            >
+              {isMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-gray-200">
             <div className="flex flex-col gap-4">
+              <a
+                href={PHONE_HREF}
+                className="mx-4 inline-flex items-center gap-2 py-2 font-medium text-ocean-dark hover:text-sunset transition-smooth"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                {COMPANY.phoneDisplay}
+              </a>
               <div className="px-4">
                 <ReviereDropdown isMobile={true} onNavigate={handleNavClick} />
               </div>

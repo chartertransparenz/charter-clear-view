@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HelpCircle, MessageCircle, Phone, Mail, FileText, Anchor, CreditCard, Ship, Headphones, Send } from "lucide-react";
+import { COMPANY, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 
 const FAQ = () => {
   const faqCategories = [
@@ -147,8 +148,8 @@ const FAQ = () => {
       icon: Phone,
       title: "Telefon-Hotline",
       description: "Mo-Fr 8:00-18:00 Uhr",
-      action: "+49 7543 499 080",
-      href: "tel:+497543499080",
+      action: COMPANY.phoneDisplay,
+      href: PHONE_HREF,
       color: "bg-green-500"
     },
     {
@@ -261,9 +262,8 @@ const FAQ = () => {
                     className="w-full border-ocean-blue text-ocean-blue hover:bg-ocean-blue hover:text-white"
                     onClick={() => {
                       if (option.title === "WhatsApp Support") {
-                        const phoneNumber = "497543499080";
                         const message = encodeURIComponent("Hallo! Ich interessiere mich für Ihre Yacht Charter Services.");
-                        window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+                        window.open(`${WHATSAPP_URL}?text=${message}`, '_blank');
                       }
                     }}
                   >

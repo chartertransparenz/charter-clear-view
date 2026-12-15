@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { postApi, formErrorMessage } from "@/lib/api";
 import Honeypot from "@/components/Honeypot";
 import CharterRequestForm from "./CharterRequestForm";
+import { COMPANY, COMPANY_CITY_LINE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -65,18 +66,18 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Adresse",
-      content: "Goethestraße 24\n88079 Kressbronn am Bodensee"
+      content: `${COMPANY.street}\n${COMPANY_CITY_LINE}`
     },
     {
       icon: Phone,
       title: "Telefon",
-      content: "+49 7543 499 080",
-      href: "tel:+497543499080"
+      content: COMPANY.phoneDisplay,
+      href: PHONE_HREF
     },
     {
       icon: Mail,
       title: "E-Mail",
-      content: "info@chartertransparenz.de"
+      content: COMPANY.email
     },
     {
       icon: Clock,
@@ -220,7 +221,7 @@ const Contact = () => {
                     variant="outline" 
                     size="sm" 
                     className="w-full justify-start bg-white/10 text-white border-white/30 hover:bg-white/20"
-                    onClick={() => window.open('tel:+497543499080', '_self')}
+                    onClick={() => window.open(PHONE_HREF, '_self')}
                   >
                     <Phone className="w-4 h-4 mr-2" />
                     Jetzt anrufen
@@ -230,9 +231,8 @@ const Contact = () => {
                     size="sm" 
                     className="w-full justify-start bg-white/10 text-white border-white/30 hover:bg-white/20"
                     onClick={() => {
-                      const phoneNumber = "497543499080";
                       const message = encodeURIComponent("Hallo! Ich interessiere mich für Ihre Yacht Charter Services.");
-                      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+                      const whatsappUrl = `${WHATSAPP_URL}?text=${message}`;
                       window.open(whatsappUrl, '_blank');
                     }}
                   >

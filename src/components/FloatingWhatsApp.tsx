@@ -1,13 +1,13 @@
 import { useFloatingButtonVisible } from "@/hooks/use-floating-button-visible";
 import { MessageCircle } from "lucide-react";
+import { WHATSAPP_URL } from "@/config/contact";
 
 const FloatingWhatsApp = () => {
   const isVisible = useFloatingButtonVisible();
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = "497543499080"; // Remove spaces and country code format
     const message = encodeURIComponent("Hallo! Ich interessiere mich für Ihre Yacht Charter Services.");
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+    const whatsappUrl = `${WHATSAPP_URL}?text=${message}`;
     window.open(whatsappUrl, '_blank');
   };
 
