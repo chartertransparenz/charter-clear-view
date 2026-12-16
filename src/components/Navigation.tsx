@@ -84,7 +84,7 @@ const Navigation = () => {
                 {item.label}
               </button>
             ))}
-            <div className="flex flex-col items-center gap-0.5 leading-none">
+            <div className="flex flex-col items-center gap-2 leading-none">
               <Suspense fallback={<Button variant="default" size="sm" className="bg-ocean-dark text-white" disabled>Lädt…</Button>}>
                 <CharterRequestForm>
                   <Button
@@ -105,7 +105,7 @@ const Navigation = () => {
                     Neue Telefonnummer
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 text-xs font-medium leading-tight">
+                <span className="inline-flex items-center gap-1 text-xs font-medium leading-none">
                   <Phone className="w-3 h-3" aria-hidden="true" />
                   {COMPANY.phoneDisplay}
                 </span>

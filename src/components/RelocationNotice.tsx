@@ -23,14 +23,13 @@ const RelocationNotice = () => {
             aria-hidden="true"
           />
           <strong className="font-semibold">Wir sind umgezogen!</strong>{" "}
-          Sie erreichen uns ab sofort unter unserer neuen Telefonnummer{" "}
+          Unsere neue Telefonnummer:{" "}
           <a
             href={PHONE_HREF}
             className="whitespace-nowrap font-semibold underline decoration-[#FF7300] decoration-2 underline-offset-2 hover:text-[#FF7300]"
           >
             {COMPANY.phoneDisplay}
           </a>
-          .
         </p>
       </div>
     </div>
