@@ -60,7 +60,7 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center">
+          <div className="flex items-center shrink-0">
             <a href="/" className="block">
               <img 
                 src="/lovable-uploads/91b8d598-4457-4e8d-abcf-abab6ff6b7fa.webp" 
@@ -70,14 +70,14 @@ const Navigation = () => {
             </a>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          {/* Desktop Navigation – erst ab 1280 px (xl), damit Logo und Menüpunkte nicht zusammengedrückt werden */}
+          <div className="hidden xl:flex items-center gap-6 [@media(min-width:1440px)]:gap-8">
             <ReviereDropdown onNavigate={handleNavClick} />
             {navItems.map((item) => (
               <button
                 key={item.href}
                 onClick={() => handleNavClick(item.href)}
-                className="menu-typography hover:text-sunset transition-smooth bg-transparent border-0 cursor-pointer"
+                className="menu-typography whitespace-nowrap hover:text-sunset transition-smooth bg-transparent border-0 cursor-pointer"
               >
                 {item.label}
               </button>
@@ -105,7 +105,7 @@ const Navigation = () => {
           </div>
 
           {/* Mobile: Telefon + Menü */}
-          <div className="md:hidden flex items-center gap-1">
+          <div className="xl:hidden flex items-center gap-1">
             <a
               href={PHONE_HREF}
               aria-label={`Anrufen: ${COMPANY.phoneDisplay}`}
@@ -117,6 +117,8 @@ const Navigation = () => {
               className="p-2 text-gray-900"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? "Menü schließen" : "Menü öffnen"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {isMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -127,9 +129,9 @@ const Navigation = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Navigation – Höhe auf den sichtbaren Bereich unter dem Header begrenzt, Inhalt scrollt */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-200">
+          <div id="mobile-navigation" className="mobile-nav-panel xl:hidden pt-4 border-t border-gray-200">
             <div className="flex flex-col gap-4">
               <a
                 href={PHONE_HREF}

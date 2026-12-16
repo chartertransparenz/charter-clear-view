@@ -24,10 +24,8 @@ export const PHONE_HREF = `tel:${COMPANY.phoneE164}`;
 export const COMPANY_CITY_LINE = `${COMPANY.postalCode} ${COMPANY.city}`;
 
 /**
- * WhatsApp-Nummer (ohne "+", für wa.me-Links).
- * Bewusst noch die bisherige Nummer: WhatsApp ist an diese Nummer gebunden.
- * Erst ändern, wenn WhatsApp auf der neuen Nummer eingerichtet ist.
+ * WhatsApp-Nummer (ohne "+", für wa.me-Links), entspricht 07542 94 79 477.
  */
-export const WHATSAPP_NUMBER = "497543499080";
+export const WHATSAPP_NUMBER = "4975429479477";
 
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;

@@ -482,3 +482,15 @@ All colors MUST be HSL.
   white-space: nowrap; 
   border: 0; 
 }
+
+/* Mobiles Navigationsmenü: maximal so hoch wie der sichtbare Bereich unter
+   dem festen 4rem-Header, Inhalt scrollt vertikal (inkl. Safe-Area unten). */
+.mobile-nav-panel {
+  max-height: calc(100vh - 4rem);
+  max-height: calc(100dvh - 4rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
