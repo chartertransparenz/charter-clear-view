@@ -3,7 +3,8 @@ import { useState, useEffect, Suspense, lazy } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, Phone, X } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { COMPANY, PHONE_HREF } from "@/config/contact";
+import { COMPANY, PHONE_HREF, SHOW_RELOCATION_NOTICE } from "@/config/contact";
+import RelocationNotice from "./RelocationNotice";
 const CharterRequestForm = lazy(() => import("./CharterRequestForm"));
 import ReviereDropdown from "./ReviereDropdown";
 
@@ -56,6 +57,7 @@ const Navigation = () => {
   ];
 
   return (
+    <>
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-lg border-b border-white/40 shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
@@ -82,7 +84,7 @@ const Navigation = () => {
                 {item.label}
               </button>
             ))}
-            <div className="flex flex-col items-center gap-0.5">
+            <div className="flex flex-col items-center gap-0.5 leading-none">
               <Suspense fallback={<Button variant="default" size="sm" className="bg-ocean-dark text-white" disabled>Lädt…</Button>}>
                 <CharterRequestForm>
                   <Button
@@ -96,10 +98,17 @@ const Navigation = () => {
               </Suspense>
               <a
                 href={PHONE_HREF}
-                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-ocean-dark hover:text-sunset transition-smooth"
+                className="flex flex-col items-center whitespace-nowrap text-ocean-dark hover:text-sunset transition-smooth"
               >
-                <Phone className="w-3 h-3" aria-hidden="true" />
-                {COMPANY.phoneDisplay}
+                {SHOW_RELOCATION_NOTICE && (
+                  <span className="text-[10px] font-semibold leading-none text-[#08235A]">
+                    Neue Telefonnummer
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1 text-xs font-medium leading-tight">
+                  <Phone className="w-3 h-3" aria-hidden="true" />
+                  {COMPANY.phoneDisplay}
+                </span>
               </a>
             </div>
           </div>
@@ -170,6 +179,8 @@ const Navigation = () => {
         )}
       </div>
     </nav>
+    <RelocationNotice />
+    </>
   );
 };
 

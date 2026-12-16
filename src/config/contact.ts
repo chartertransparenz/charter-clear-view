@@ -29,3 +29,10 @@ export const COMPANY_CITY_LINE = `${COMPANY.postalCode} ${COMPANY.city}`;
 export const WHATSAPP_NUMBER = "4975429479477";
 
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+/**
+ * Übergangshinweis nach dem Umzug nach Meckenbeuren:
+ * Infoleiste unter dem Header und Beschriftung „Neue Telefonnummer“ im Desktop-Header.
+ * Zum Abschalten auf false setzen.
+ */
+export const SHOW_RELOCATION_NOTICE = true;
